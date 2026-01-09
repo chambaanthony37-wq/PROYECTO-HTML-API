@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bastion Fit Gym - Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    body {
+      background-color: #b2c4bd;
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      color: #ffcc4d;
+    }
+
+    .mensaje-inicial {
+      background-color: #495057;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .modulo-card {
+      display: none;
+    }
+
+    .active-modulo {
+      display: block;
+    }
+
+    .img-btn {
+      height: 300px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s, border 0.3s;
+      border: 4px solid transparent;
+    }
+
+    .img-btn:hover {
+      transform: scale(1.05);
+      border-color: #ffcc4d;
+    }
+
+    .info-desplegable {
+      display: none;
+      background-color: #495057;
+      color: white;
+      padding: 25px;
+      border-radius: 10px;
+      border-left: 10px solid #ffcc4d;
+    }
+
+    .logo-bastion {
+      transition: transform 0.3s ease;
+    }
+
+    .logo-bastion:hover {
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <h4>BASTION FIT</h4>
+      </a>
+      <div class="navbar-nav">
+        <a class="nav-link" style="color: #ffcc4d" href="#" onclick="mostrarModulo('inicio')">
+          <h4><strong>Inicio</strong></h4>
+        </a>
+        <a class="nav-link" style="color: #ffcc4d" href="#" onclick="mostrarModulo('registro')">
+          <h4><strong>Registro</strong></h4>
+        </a>
+        <a class="nav-link" style="color: #ffcc4d" href="#" onclick="mostrarModulo('guia')">
+          <h4><strong>Guia Visual</strong></h4>
+        </a>
+        <a class="nav-link" style="color: #ffcc4d" href="#" onclick="mostrarModulo('asistencia')">
+          <h4><strong>Asistencia</strong></h4>
+        </a>
+
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <header class="text-center">
+      <h1 class="display-4" style="font-family: Impact, Haettenschweiler, sans-serif">
+        <strong>BASTION FIT GYM</strong>
+      </h1>
+    </header>
+
+    <div id="mod-inicio" class="modulo-card active-modulo">
+      <div class="text-center mt-4 mb-4">
+        <img src="src/imagenes/LOGO.jpg" class="img-fluid rounded shadow logo-bastion" style="max-width: 500px"
+          alt="logo-bastion" />
+      </div>
+
+      <div class="mensaje-inicial text-center" style="color: #f4f7f6">
+        <strong>FRASE MOTIVADORA</strong>
+        <hr />
+        <p>
+          "TU CUERPO ES TU PROPIO BASTION: FORJALO CADA DIA CON DISCIPLINA Y
+          CONVIERTELO EN UNA FORTALEZA INQUEBRANTABLE"
+        </p>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-4 text-center">
+          <div class="p-3 bg-dark text-white rounded shadow text-center;">
+            <img src="src/imagenes/ENTRENAMIENTO.webp" class="img-fluid rounded img-btn shadow"
+              onclick="mostrarInfo('info-entrenamiento')" alt="Entrenamiento" />
+            <h4 class="mt-2">ENTRENAMIENTO</h4>
+          </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <div class="p-3 bg-dark text-white rounded shadow text-center;">
+            <img src="src/imagenes/NUTRICION.png" class="img-fluid rounded img-btn shadow"
+              onclick="mostrarInfo('info-nutricion')" alt="Nutrición" />
+            <h4 class="mt-2">NUTRICION</h4>
+          </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+          <div class="p-3 bg-dark text-white text-center;">
+            <img src="src/imagenes/COMUNIDAD.jpg" class="img-fluid rounded img-btn shadow"
+              onclick="mostrarInfo('info-comunidad')" alt="Comunidad" />
+            <h4 class="mt-2">COMUNIDAD</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mt-5 pb-5">
+        <div id="info-entrenamiento" class="info-desplegable shadow">
+          <h3 class="text-warning">PLANES DE ENTRENAMIENTO</h3>
+          <br />
+
+          <div class="mb-4">
+            <h4>1. Full Body (Cuerpo Completo)</h4>
+            <p>
+              <strong>¿De qué trata?:</strong> Entrenas todos los musculos
+              (piernas, espalda, pecho, brazos) en una sola sesion
+            </p>
+            <p>
+              <strong>Esfuerzo:</strong> Muy eficiente. Al mover todo el
+              cuerpo, quemas muchas calorias por sesion
+            </p>
+            <p>
+              <strong>Tiempo:</strong> Poco compromiso. Con 3 dias a la semana
+              es suficiente
+            </p>
+            <p>
+              <strong>Ideal si:</strong> Tienes poco tiempo o estás empezando
+            </p>
+          </div>
+          <div class="mb-4">
+            <h4>2. Torso / Pierna</h4>
+            <p>
+              <strong>¿De qué trata?:</strong> Un dia haces de la cintura para
+              arriba (Torso) y otro de la cintura para abajo (Pierna)
+            </p>
+            <p>
+              <strong>Esfuerzo:</strong> Mas enfocado. Al centrarte en menos
+              musculos, das mas intensidad
+            </p>
+            <p>
+              <strong>Tiempo:</strong> Compromiso medio. Normalmente 4 dias a
+              la semana
+            </p>
+            <p>
+              <strong>Ideal si:</strong> Ya llevas unos meses y quieres ver
+              mas cambios fisicos
+            </p>
+          </div>
+
+          <div class="mb-4">
+            <h4>3. Push / Pull / Legs</h4>
+            <p>
+              <strong>¿De qué trata?:</strong> Divides por movimiento: Empuje
+              (Pecho/Hombro), Tiron (Espalda/Biceps) y Pierna
+            </p>
+            <p>
+              <strong>Esfuerzo:</strong> Muy alto. Es la forma mas organizada
+              de trabajar cada detalle
+            </p>
+            <p>
+              <strong>Tiempo:</strong> Compromiso alto. Suele hacerse 6 dias a
+              la semana
+            </p>
+            <p>
+              <strong>Ideal si:</strong> El gym es tu prioridad y quieres
+              maximizar el músculo
+            </p>
+          </div>
+        </div>
+
+        <div id="info-nutricion" class="info-desplegable shadow">
+          <h3 class="text-warning">GUIA NUTRICIONAL</h3>
+          <br />
+
+          <h4>"HÁBITOS, No Dietas"</h4>
+          <p>
+            Olvídate de pasar hambre o de las listas de alimentos prohibidos.
+            Nuestra guía nutricional está diseñada para adaptarse a tu ritmo
+            de vida, no al revés. Descubre conceptos clave como la
+            flexibilidad alimentaria, la importancia de la hidratación y cómo
+            elegir los mejores alimentos en el supermercado. Haz clic aquí
+            para aprender a comer de manera consciente y construir un estilo
+            de vida que puedas mantener para siempre
+          </p>
+        </div>
+
+        <div id="info-comunidad" class="info-desplegable shadow">
+          <h3 class="text-warning">NUESTRA COMUNIDAD</h3>
+          <br />
+          <p>
+            Únete a nuestros eventos mensuales, clases grupales y conoce las
+            historias de exito de nuestros miembros
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="mod-registro" class="modulo-card">
+      <br />
+      <div class="card shadow p-4" style="background-color: #495057; color: white">
+        <h3>Registro de Nuevo Usuario</h3>
+        <form action="registrar.php" method="POST">
+          <label>Nombre Completo</label>
+          <input type="text" name="nombre" class="form-control mb-3" required />
+
+          <label>Correo electrónico</label>
+          <input type="email" name="correo" class="form-control mb-3" required />
+
+          <label>Contraseña</label>
+          <input type="password" name="password" class="form-control mb-3" required />
+
+          <button type="submit" class="btn btn-success w-100" style="background-color: #ffcc4d; color: rgb(17, 16, 16)">
+            <strong>REGISTRARSE</strong>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="mod-guia" class="modulo-card">
+      <br />
+      <div class="card shadow p-4" style="background-color: #495057; color: white">
+        <h3 class="text-warning">GUIA VISUAL DINAMICA</h3>
+        <p>Busca ejercicios por nombre (ej: "Biceps", "Chest", "Squat"):</p>
+
+        <div class="input-group mb-4">
+          <input type="text" id="inputBusqueda" class="form-control" placeholder="Ej: Chest, Squat, Dumbbell...">
+          <button class="btn btn-warning" onclick="buscarEjercicios()"><strong>Buscar</strong></button>
+        </div>
+
+        <div id="contenedor-ejercicios" class="row g-4">
+          <div class="text-center">
+            <p>Escribe algo arriba para buscar ejercicios...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="src/js/api-ejercicios.js"></script>
+    <div id="mod-asistencia" class="modulo-card">
+      <br />
+      <div class="card shadow p-4 " style="background-color: #495057; color: white">
+        <h3>REGISTRO DE ASISTENCIA</h3>
+        <p>Ingresa tus datos y confirma tu entrada:</p>
+
+        <input type="email" class="form-control mb-3" placeholder="Correo de usuario" required />
+
+        <input type="password" name="password" class="form-control mb-3" placeholder="Contraseña" required />
+
+        <div class="form-check d-flex justify-content-center mb-4">
+          <input class="form-check-input me-2" type="checkbox" value="" id="checkAsistencia" required>
+          <label class="form-check-label" for="checkAsistencia">
+            Confirmo mi asistencia el día de hoy
+          </label>
+        </div>
+
+        <button class="btn btn-primary w-100" style="background-color: #ffcc4d; color: rgb(17, 16, 16); border: none;">
+          <strong style="letter-spacing: 1px;">MARCAR ENTRADA</strong>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      function mostrarModulo(id) {
+        document.querySelectorAll(".modulo-card").forEach((div) => {
+          div.classList.remove("active-modulo");
+        });
+        document.getElementById("mod-" + id).classList.add("active-modulo");
+      }
+
+      function mostrarInfo(idInfo) {
+        document.querySelectorAll(".info-desplegable").forEach((div) => {
+          div.style.display = "none";
+        });
+
+        document.getElementById(idInfo).style.display = "block";
+
+        document.getElementById(idInfo).scrollIntoView({ behavior: "smooth" });
+      }
+      
+    </script>
+     <div class="mensaje-inicial text-center" style="color: #f4f7f6">
+        <strong>FRASE</strong>
+        <hr />
+        <p>
+          "TU CUERPO ES TU PROPIO BASTION: FORJALO CADA DIA CON DISCIPLINA Y
+          CONVIERTELO EN UNA FORTALEZA INQUEBRANTABLE"
+        </p>
+      </div><p-m5></p-m5>
+    
+    <script src="API.js"></script>
+</body>
+
+</html>
